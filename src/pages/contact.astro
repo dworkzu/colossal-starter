@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../site.config';
+---
+<Base title="Contact" description={`Neem contact op met ${site.name}.`}>
+  <section>
+    <div class="container">
+      <h1>Contact</h1>
+      <p>Bel <a href={`tel:${site.business.phone.replace(/\s/g, '')}`}>{site.business.phone}</a> of stuur een bericht.</p>
+      <ContactForm />
+    </div>
+  </section>
+</Base>

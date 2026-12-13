@@ -1,0 +1,66 @@
+---
+import SEO from '../components/SEO.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import { site } from '../site.config';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+const props = Astro.props;
+const extra = site.analytics ? ` ${site.analytics.origin}` : '';
+// Strict CSP: only our own files. Add origins here (and in site.config) when a client needs e.g. maps or video.
+const csp = [
+  "default-src 'self'",
+  `script-src 'self'${extra}`,
+  "style-src 'self'",
+  "img-src 'self' data: https:",
+  "font-src 'self'",
+  `connect-src 'self'${extra}`,
+  "form-action 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <SEO {...props} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Naar inhoud</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="/" class="logo">{site.name}</a>
+        <nav aria-label="Hoofdmenu">
+          <ul>
+            {site.nav.map((item) => (
+              <li><a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p><strong>{site.legalName}</strong> · KvK {site.business.kvk}</p>
+        <p>{site.business.address.street}, {site.business.address.postalCode} {site.business.address.city}</p>
+        <p><a href={`tel:${site.business.phone.replace(/\s/g, '')}`}>{site.business.phone}</a> · <a href={`mailto:${site.business.email}`}>{site.business.email}</a></p>
+        <p><a href="/privacy/">Privacyverklaring</a> · © {year}</p>
+      </div>
+    </footer>
+    <CookieConsent />
+  </body>
+</html>

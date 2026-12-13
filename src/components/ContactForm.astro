@@ -1,0 +1,21 @@
+---
+/**
+ * Netlify Forms: detected automatically at deploy. Spam protection:
+ * honeypot field + Netlify's built-in spam filter. No data stored in the site itself.
+ */
+---
+<form name="contact" method="POST" action="/bedankt/" data-netlify="true" netlify-honeypot="company_website" class="form">
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="hp" aria-hidden="true">
+    <label>Niet invullen <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <label>Naam <input name="name" type="text" required autocomplete="name" maxlength="100" /></label>
+  <label>E-mail <input name="email" type="email" required autocomplete="email" maxlength="150" /></label>
+  <label>Telefoon <input name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
+  <label>Bericht <textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+  <label class="checkbox">
+    <input type="checkbox" name="privacy" required />
+    <span>Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="/privacy/">privacyverklaring</a>.</span>
+  </label>
+  <button type="submit" class="btn">Versturen</button>
+</form>

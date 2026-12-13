@@ -1,0 +1,38 @@
+# Decap CMS config. Clients edit content at https://<site>/admin/
+# Login: GitHub via Netlify's OAuth provider (see README > CMS login).
+backend:
+  name: github
+  repo: OWNER/REPO          # <-- set per client, e.g. dworkzu/client-site
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+# Every save becomes a draft first; nothing goes live without "Publish".
+publish_mode: editorial_workflow
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+locale: nl
+
+collections:
+  - name: pages
+    label: Pagina's
+    files:
+      - name: home
+        label: Home
+        file: src/content/pages/home.md
+        fields:
+          - { label: Paginatitel (tabblad), name: title, widget: string }
+          - { label: SEO-omschrijving (max 160 tekens), name: description, widget: text, pattern: ['^.{1,160}$', 'Maximaal 160 tekens'] }
+          - { label: Kop, name: heading, widget: string }
+          - { label: Intro, name: intro, widget: text, required: false }
+          - { label: Tekst, name: body, widget: markdown }
+      - name: privacy
+        label: Privacyverklaring
+        file: src/content/pages/privacy.md
+        fields:
+          - { label: Paginatitel, name: title, widget: string }
+          - { label: SEO-omschrijving, name: description, widget: text }
+          - { label: Kop, name: heading, widget: string }
+          - { label: Tekst, name: body, widget: markdown }

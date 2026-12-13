@@ -1,0 +1,10 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const page = await getEntry('pages', 'privacy');
+if (!page) throw new Error('Missing src/content/pages/privacy.md');
+const { Content } = await render(page);
+---
+<Base title={page.data.title} description={page.data.description}>
+  <section><div class="container prose"><h1>{page.data.heading}</h1><Content /></div></section>
+</Base>
